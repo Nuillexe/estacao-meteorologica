@@ -1,20 +1,20 @@
 # Projeto: Estação Meteorológica Web
 
 
-
-
 ## Estrutura de diretórios e responsabilidades
 
-```text
+```
 estacao-meteorologica/
 │
 ├── index.html
 │   # Página principal do sistema.
 │   # Contém o dashboard e os componentes de visualização.
+│   # Utiliza HTML, Bootstrap e jQuery.
 │
 ├── login.html
 │   # Página de autenticação do usuário.
 │   # Permite acessar o sistema através do servidor.
+│   # Utiliza HTML, Bootstrap e jQuery.
 │
 ├── css/
 │   │
@@ -28,41 +28,56 @@ estacao-meteorologica/
 │   │
 │   ├── login.css
 │   │   # Estilização da tela de login.
-│   │   # Define aparência do formulário de autenticação.
+│   │   # Define a aparência do formulário de autenticação.
 │   │
 │   └── components.css
 │       # Estilos dos componentes reutilizáveis.
 │       # Personaliza cartões, botões e outros elementos.
 │
-├── js/
+├── ts/
 │   │
-│   ├── main.js
+│   ├── main.ts
 │   │   # Arquivo principal de inicialização do sistema.
-│   │   # Coordena o funcionamento dos módulos.
+│   │   # Coordena e integra o funcionamento dos módulos.
 │   │
-│   ├── api.js
+│   ├── api.ts
 │   │   # Responsável pela comunicação com o servidor Java.
-│   │   # Centraliza as requisições HTTP e o tratamento das respostas.
+│   │   # Centraliza requisições HTTP utilizando jQuery (AJAX).
+│   │   # Organiza e trata as respostas recebidas.
 │   │
-│   ├── auth.js
+│   ├── auth.ts
 │   │   # Responsável pela autenticação do usuário.
-│   │   # Gerencia login, sessão e logout.
+│   │   # Gerencia login, sessão, token e logout.
 │   │
-│   ├── sensors.js
+│   ├── sensors.ts
 │   │   # Responsável pelo gerenciamento dos sensores.
-│   │   # Consulta e organiza os dados recebidos da estação.
+│   │   # Consulta, identifica e organiza os dados recebidos.
 │   │
-│   ├── charts.js
+│   ├── charts.ts
 │   │   # Responsável pela criação e atualização dos gráficos.
 │   │   # Implementa gauges e séries temporais.
 │   │
-│   ├── widgets.js
+│   ├── widgets.ts
 │   │   # Responsável pelo gerenciamento dos blocos do dashboard.
 │   │   # Permite adicionar, remover e organizar componentes.
 │   │
-│   └── settings.js
+│   └── settings.ts
 │       # Responsável pelas configurações do sistema.
 │       # Gerencia parâmetros e habilitação dos sensores.
+│
+├── js/
+│   └── dist/
+│       │
+│       ├── main.js
+│       ├── api.js
+│       ├── auth.js
+│       ├── sensors.js
+│       ├── charts.js
+│       ├── widgets.js
+│       └── settings.js
+│           # Arquivos JavaScript gerados automaticamente
+│           # pela compilação dos arquivos TypeScript.
+│           # São executados pelo navegador.
 │
 ├── assets/
 │   │
@@ -77,10 +92,19 @@ estacao-meteorologica/
 │       # Servidor Java disponibilizado pelo professor.
 │       # Simula o funcionamento da estação meteorológica.
 │
+├── package.json
+│   # Gerencia as dependências e os comandos do projeto.
+│   # Registra bibliotecas e ferramentas utilizadas.
+│
+├── tsconfig.json
+│   # Arquivo de configuração do TypeScript.
+│   # Define as regras e opções de compilação.
+│
 └── README.md
     # Documentação geral do projeto.
     # Apresenta objetivo, tecnologias, instalação e funcionamento.
 ```
+
 # Estação Meteorológica
 
 ## Sobre o projeto
