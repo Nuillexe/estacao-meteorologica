@@ -1,0 +1,213 @@
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f4f7fb;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #263445;
+}
+
+.sidebar {
+    width: 240px;
+    min-height: 100vh;
+    background-color: #102a43;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+}
+
+.sidebar-brand {
+    padding: 0 12px 30px;
+}
+
+.sidebar-brand h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.sidebar-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-link {
+    display: block;
+    padding: 12px 16px;
+    color: #d5e2ef;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+.sidebar-link:hover {
+    background-color: #234765;
+    color: #ffffff;
+}
+
+.sidebar-link.active {
+    background-color: #1976d2;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+}
+
+.sidebar-footer button {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    background-color: #234765;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.sidebar-footer button:hover {
+    background-color: #315b7e;
+}
+
+.main-content {
+    flex: 1;
+    padding: 36px;
+    min-width: 0;
+}
+
+.page-header {
+    margin-bottom: 32px;
+}
+
+.page-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #6b7785;
+    margin: 0;
+}
+
+#personalizacao-dashboard,
+#administracao-sensores {
+    background-color: #ffffff;
+    padding: 26px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    border: 1px solid #e3e9f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+#personalizacao-dashboard h2,
+#administracao-sensores h2 {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+#personalizacao-dashboard p,
+#administracao-sensores p {
+    color: #6b7785;
+    margin-bottom: 22px;
+}
+
+#lista-widgets {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.widget-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px;
+    border: 1px solid #e3e9f0;
+    border-radius: 8px;
+    background-color: #f9fbfd;
+}
+
+
+#btn-salvar-layout {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #1976d2;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#btn-salvar-layout:hover {
+    background-color: #125da8;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#administracao-sensores table {
+    width: 100%;
+    vertical-align: middle;
+}
+
+#administracao-sensores thead {
+    background-color: #f4f7fb;
+}
+
+#administracao-sensores th {
+    color: #34495e;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#administracao-sensores td {
+    padding: 14px 12px;
+}
+
+#lista-sensores input {
+    max-width: 110px;
+}
+
+#mensagem-configuracao {
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 16px;
+    }
+
+    .sidebar-navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-footer {
+        margin-top: 16px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    #personalizacao-dashboard,
+    #administracao-sensores {
+        padding: 18px;
+    }
+}
