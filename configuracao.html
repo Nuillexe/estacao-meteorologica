@@ -16,10 +16,12 @@
 
     <!-- Estilos da configuração -->
     <link rel="stylesheet" href="css/configuracao.css">
+
+    <script type="module" src="js/dist/auth.js"></script>
 </head>
 
 <body>
-    <div class="app-layout">
+    <div class="app-layout" data-protected-page hidden>
         <!-- MENU LATERAL -->
         <aside class="sidebar">
 
@@ -37,7 +39,7 @@
             </nav>
 
             <div class="sidebar-footer">
-                <button type="button" id="btn-logout">
+                <button type="button" data-logout>
                     Encerrar sessão
                 </button>
             </div>
@@ -48,6 +50,7 @@
             <header class="page-header">
                 <h1>Configuração do Sistema</h1>
                 <p>Personalize o dashboard e gerencie as configurações da estação meteorológica.</p> 
+                <p role="status" aria-live="polite" data-auth-message></p>
             </header>
 
             <!-- PERSONALIZAÇÃO DO DASHBOARD -->
