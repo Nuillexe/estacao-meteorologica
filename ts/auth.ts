@@ -10,6 +10,8 @@
 
 import { apiLogin, apiLogout } from './api.js';
 
+const LOGOUT_NOTICE_KEY = 'meteo_logout_notice';
+
 export function initLogin(): void {
     const form = document.querySelector<HTMLFormElement>('#login-form');
     const usuario = document.querySelector<HTMLInputElement>('#usuario');
@@ -19,6 +21,12 @@ export function initLogin(): void {
 
     if (!form || !usuario || !senha || !message || !submitButton) {
         return;
+    }
+
+    const logoutNotice = sessionStorage.getItem(LOGOUT_NOTICE_KEY);
+    if (logoutNotice) {
+        message.textContent = logoutNotice;
+        sessionStorage.removeItem(LOGOUT_NOTICE_KEY);
     }
 
     form.addEventListener('submit', async (event) => {
@@ -71,12 +79,14 @@ export function initProtectedPage(): void {
             await apiLogout();
             window.location.replace('login.html');
         } catch (error) {
-            if (message) {
-                message.textContent = error instanceof Error
-                    ? `A sessão local foi encerrada, mas não foi possível avisar a estação: ${error.message}`
-                    : 'A sessão local foi encerrada, mas não foi possível avisar a estação.';
-            }
-            logoutButton.disabled = false;
+            const detail = error instanceof Error
+                ? `: ${error.message}`
+                : '.';
+            sessionStorage.setItem(
+                LOGOUT_NOTICE_KEY,
+                `A sessão local foi encerrada, mas não foi possível avisar a estação${detail}`
+            );
+            window.location.replace('login.html');
         }
     });
 }
