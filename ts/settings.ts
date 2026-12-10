@@ -179,7 +179,6 @@ function moveWidget(
     widgetId: string,
     direction: -1 | 1
 ): void {
-
     const orderedWidgets = [...widgetConfigs].sort(
         (a, b) => a.order - b.order
     );
@@ -188,6 +187,7 @@ function moveWidget(
         widget => widget.id === widgetId
     );
     const targetIndex = currentIndex + direction;
+
     if (
         currentIndex === -1 ||
         targetIndex < 0 ||
@@ -196,12 +196,15 @@ function moveWidget(
         return;
     }
 
-    const currentOrder = orderedWidgets[currentIndex].order;
+    const currentWidget = orderedWidgets[currentIndex];
+    const targetWidget = orderedWidgets[targetIndex];
+    if (!currentWidget || !targetWidget) {
+        return;
+    }
+    const currentOrder = currentWidget.order;
 
-    orderedWidgets[currentIndex].order =
-        orderedWidgets[targetIndex].order;
-
-    orderedWidgets[targetIndex].order = currentOrder;
+    currentWidget.order = targetWidget.order;
+    targetWidget.order = currentOrder;
 
     widgetConfigs = orderedWidgets;
     renderWidgetConfigs();
