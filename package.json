@@ -1,0 +1,28 @@
+{
+  "name": "estacao-metereologica",
+  "version": "1.0.0",
+  "description": "Este repositório contém o código-fonte e a documentação da aplicação Web desenvolvida para o controle, visualização e monitoramento em tempo real de uma **Estação Meteorológica Autônoma**, disciplina de **Programação para a Web I** (Unidades I, II e III) do curso de Bacharelado em Sistemas de Informação do **IFBA — Campus Vitória da Conquista**.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nuillexe/estacao-meteorologica.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Nuillexe/estacao-meteorologica/issues"
+  },
+  "homepage": "https://github.com/Nuillexe/estacao-meteorologica#readme",
+  "devDependencies": {
+    "@types/jquery": "^4.0.1",
+    "typescript": "^7.0.2"
+  }
+}
