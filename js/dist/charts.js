@@ -987,3 +987,4 @@ if (typeof window !== 'undefined') {
         GAUGES
     };
 }
+//# sourceMappingURL=charts.js.map
