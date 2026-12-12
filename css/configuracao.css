@@ -80,6 +80,7 @@
     min-width: 0;
 }
 
+/* tela config meteo */
 .page-header {
     margin-bottom: 32px;
 }
@@ -91,18 +92,18 @@
 }
 
 .page-header p {
-    color: #6b7785;
+    color: var(--color-text-secondary);
     margin: 0;
 }
 
 #personalizacao-dashboard,
 #administracao-sensores {
-    background-color: #ffffff;
+    background-color: var(--color-surface);
     padding: 26px;
-    border-radius: 12px;
+    border-radius: var(--border-radius-lg);
     margin-bottom: 24px;
-    border: 1px solid #e3e9f0;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
 }
 
 #personalizacao-dashboard h2,
@@ -114,7 +115,7 @@
 
 #personalizacao-dashboard p,
 #administracao-sensores p {
-    color: #6b7785;
+    color: var(--color-text-secondary);
     margin-bottom: 22px;
 }
 
@@ -131,25 +132,33 @@
     justify-content: space-between;
     gap: 16px;
     padding: 15px;
-    border: 1px solid #e3e9f0;
-    border-radius: 8px;
-    background-color: #f9fbfd;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-md);
+    background-color: var(--color-background);
 }
 
+.widget-item input[type="checkbox"] {
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+.widget-item label {
+    cursor: pointer;
+}
 
 #btn-salvar-layout {
     padding: 11px 20px;
     border: none;
-    border-radius: 8px;
-    background-color: #1976d2;
-    color: #ffffff;
+    border-radius: var(--border-radius-md);
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
     font-weight: 600;
     cursor: pointer;
     transition: background-color 0.2s;
 }
 
 #btn-salvar-layout:hover {
-    background-color: #125da8;
+    background-color: var(--color-accent);
 }
 
 .table-responsive {
@@ -163,11 +172,11 @@
 }
 
 #administracao-sensores thead {
-    background-color: #f4f7fb;
+    background-color: var(--color-primary-light);
 }
 
 #administracao-sensores th {
-    color: #34495e;
+    color: var(--color-text);
     font-weight: 600;
     white-space: nowrap;
 }
@@ -176,8 +185,21 @@
     padding: 14px 12px;
 }
 
-#lista-sensores input {
+#administracao-sensores tbody tr {
+    border-bottom: 1px solid var(--color-border);
+}
+
+#administracao-sensores tbody tr:hover {
+    background-color: var(--color-background);
+}
+
+#lista-sensores input[type="number"] {
     max-width: 110px;
+}
+
+#lista-sensores input[type="checkbox"] {
+    accent-color: var(--color-primary);
+    cursor: pointer;
 }
 
 #mensagem-configuracao {
@@ -186,30 +208,6 @@
 }
 
 @media (max-width: 768px) {
-
-    .app-layout {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-        min-height: auto;
-        padding: 16px;
-    }
-
-    .sidebar-navigation {
-        flex-direction: row;
-        flex-wrap: wrap;
-    }
-
-    .sidebar-footer {
-        margin-top: 16px;
-    }
-
-    .main-content {
-        padding: 20px;
-    }
-
     #personalizacao-dashboard,
     #administracao-sensores {
         padding: 18px;
