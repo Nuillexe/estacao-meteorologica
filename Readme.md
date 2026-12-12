@@ -81,6 +81,7 @@ Cada integrante possui domínio exclusivo sobre seus respectivos arquivos para e
 * **Atividades:**
   * Centralizar as requisições jQuery AJAX (`dataType: 'text'`) em `api.ts`, anexando o token e tratando os códigos de erro do protocolo (`-1` a `-7`).
   * Implementar a tabela de mapeamento dos sensores (`a1..a8`, `d1..d2`) em `sensors.ts`, convertendo as respostas `vXXXX` em objetos tipados com nome, valor e unidade de medida.
+* [**Orientaçoes especificas: **](docs/AjustesFinais.md)
 
 ### 📊 Membro 4: Gráficos e Séries Históricas
 * **Arquivos:** `ts/charts.ts` (`js/dist/charts.js`).
@@ -94,6 +95,7 @@ Cada integrante possui domínio exclusivo sobre seus respectivos arquivos para e
 * **Atividades:**
   * Estruturar o HTML e CSS do Dashboard, criando o **componente visual do menu lateral (sidebar)** contendo **apenas os botões para Dashboard e Configuração** (além da área de usuário/logout).
   * Implementar em `widgets.ts` a leitura das configurações salvas no `localStorage` para exibir, ocultar e ordenar os blocos do dashboard conforme definido pelo usuário.
+* [**Orientaçoes especificas: **](docs/AjustesFinais.md)
 
 ### ⚙️ Membro 6: Tela de Configuração de Layout, Google Maps e Estilos Globais
 * **Arquivos:** `configuracao.html`, `css/configuracao.css`, `ts/settings.ts`, `css/style.css`, `assets/`.
