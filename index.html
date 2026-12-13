@@ -1,11 +1,64 @@
-<!--
-  Projeto: Estação Meteorológica Web
-  Arquivo: index.html
-
-  Descrição:
-  Página principal do sistema.
-  Apresenta o dashboard, gráficos, indicadores,
-  informações dos sensores e demais componentes.
-
-  Responsável: Integrante 3
--->
+<!doctype html><html lang="pt-BR"><head><title>Dashboard – Meteo</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet"><link href="css/dashboard.css" rel="stylesheet"></head>
+<body><div class="d-lg-flex">
+<aside class="sidebar offcanvas-lg offcanvas-start d-flex flex-column p-3" tabindex="-1" id="menu">
+  <div class="d-flex justify-content-between align-items-center mb-4 px-2"><span class="brand text-white">Meteo</span><button class="btn-close d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#menu" aria-label="Fechar menu"></button></div>
+  <nav class="nav flex-column gap-1" aria-label="Principal">
+    <a class="nav-link active" aria-current="page" href="index.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+    <a class="nav-link " href="configuracao.html"><i class="bi bi-gear"></i> Configuração</a>
+  </nav>
+  <a class="nav-link mt-auto" href="login.html" id="btn-logout"><i class="bi bi-box-arrow-left"></i> Sair</a>
+</aside>
+<div class="flex-grow-1 min-w-0">
+<header class="topbar d-flex align-items-center gap-3 px-3 py-2">
+  <button class="btn btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-label="Abrir menu"><i class="bi bi-list"></i></button>
+  <label class="d-flex align-items-center gap-2 small text-secondary mb-0">Estação ativa
+    <select class="form-select form-select-sm w-auto"><option>IFBA – Campus Vitória da Conquista</option></select></label>
+  <div class="ms-auto d-flex align-items-center gap-2"><span class="avatar">BC</span><span class="small fw-semibold d-none d-sm-inline">Prof. Bruno Costa</span></div>
+</header>
+<main class="p-3 p-xl-4">
+  <ul class="nav nav-pills mb-3 gap-1 flex-nowrap overflow-auto" id="periodo">
+    <li class="nav-item"><button class="nav-link active btn-sm">Tempo real</button></li>
+    <li class="nav-item"><button class="nav-link btn-sm">24 horas</button></li>
+    <li class="nav-item"><button class="nav-link btn-sm">7 dias</button></li>
+    <li class="nav-item"><button class="nav-link btn-sm">Mensal</button></li>
+  </ul>
+  <div class="row g-3" id="dashboard-widgets">
+    <div class="col-12 col-md-6 col-xl-3" data-widget="temperatura" data-ordem="1"><article class="card-w"><div class="card-head">Temperatura ambiente</div><div class="card-body text-center">
+      <div class="gauge mt-3" style="--v:62"><b><span id="v-a1">22,8</span><small> °C</small></b></div>
+      <span class="chip mt-3 d-inline-block">Conforto ideal</span><div class="d-flex justify-content-between mute mt-2"><span>Mín 24h: 16,1 °C</span><span>Máx 24h: 29,2 °C</span></div></div></article></div>
+    <div class="col-12 col-md-6 col-xl-3" data-widget="umidade" data-ordem="2"><article class="card-w"><div class="card-head">Umidade relativa e solo</div><div class="card-body">
+      <div class="row g-2 text-center"><div class="col-6"><div class="gauge" style="--v:74"><b>74<small>%</small></b></div><div class="mute mt-1">Ar atmosférico</div></div>
+      <div class="col-6"><div class="gauge" style="--v:91;--c:var(--green)"><b>91<small>%</small></b></div><div class="mute mt-1">Solo</div></div></div>
+      <div class="mute mt-3">Saturação do solo: <span class="chip">Adequado</span></div></div></article></div>
+    <div class="col-12 col-md-6 col-xl-3" data-widget="pressao-uv" data-ordem="3"><article class="card-w"><div class="card-head">Pressão e radiação UV</div><div class="card-body d-grid gap-2">
+      <div class="mini"><div class="mute">Pressão barométrica</div><div class="fs-3 fw-semibold">1013,2 <small class="mute fs-6">hPa</small></div></div>
+      <div class="mini"><div class="mute">Radiação solar · Índice UV</div><div class="d-flex justify-content-between align-items-end"><span class="fs-3 fw-semibold">193 <small class="mute fs-6">W/m²</small></span><span class="chip warn">UV 4,5 · Moderado</span></div></div>
+      <div class="d-flex justify-content-between mute"><span>Temp. de relva: 26,4 °C</span></div></div></article></div>
+    <div class="col-12 col-md-6 col-xl-3" data-widget="vento" data-ordem="4"><article class="card-w"><div class="card-head">Velocidade e direção do vento</div><div class="card-body text-center">
+      <div class="d-flex align-items-center justify-content-center gap-3 mt-2"><i class="bi bi-compass fs-1 text-primary" style="transform:rotate(68deg)" aria-hidden="true"></i><div class="text-start"><div class="big">14,2</div><div class="mute">km/h</div></div></div>
+      <div class="mt-3 fw-semibold">ENE (68°)</div><div class="mute">Escala Beaufort: F3 (brisa leve)</div></div></article></div>
+    <div class="col-12 col-xl-6" data-widget="hist-simples" data-ordem="5"><article class="card-w"><div class="card-head">Histograma de temperatura (série temporal)<span class="chip">Média 21,3 °C</span></div><div class="card-body">
+      <div class="bars" id="hist-temp" role="img" aria-label="Distribuição horária de temperatura"></div><div class="mute mt-2">Distribuição horária (°C) · últimas 24 h · <code>#chart-hist</code> alimentado por charts.ts</div></div></article></div>
+    <div class="col-12 col-xl-6" data-widget="hist-sobreposto" data-ordem="6"><article class="card-w"><div class="card-head">Chuva × temperatura<span class="mute"><i class="bi bi-square-fill" style="color:var(--rain)"></i> Chuva (mm) <i class="bi bi-circle-fill" style="color:var(--amber)"></i> Temp. (°C)</span></div><div class="card-body">
+      <div class="bars chuva" id="hist-chuva" role="img" aria-label="Chuva acumulada e temperatura"></div><div class="mute mt-2">Chuva acumulada semanal: 31,6 mm · <code>#chart-sobreposto</code> alimentado por charts.ts</div></div></article></div>
+    <div class="col-12" data-widget="mapa" data-ordem="7"><article class="card-w"><div class="card-head">Geolocalização da estação<a class="small" target="_blank" rel="noopener" href="https://www.google.com/maps?q=-14.8530,-40.8408">Abrir no Google Maps</a></div><div class="card-body map-box">
+      <iframe title="Mapa do IFBA – Campus Vitória da Conquista" loading="lazy" src="https://maps.google.com/maps?q=-14.8530,-40.8408&z=16&output=embed"></iframe>
+      <div class="row mute mt-2"><div class="col-12 col-md-6">Endereço: IFBA – Campus Vitória da Conquista</div><div class="col-12 col-md-6 text-md-end">-14.8530° S, -40.8408° O</div></div></div></article></div>
+  </div>
+</main></div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script type="module">
+import { apiLogout } from './js/dist/api.js';
+if(!sessionStorage.getItem('meteo_token'))location.replace('login.html');
+document.getElementById('btn-logout').addEventListener('click',async e=>{e.preventDefault();await apiLogout();location.href='login.html'});
+</script>
+<script>/* demonstração visual: substituir por charts.ts / widgets.ts */
+const fill=(id,fn)=>{document.getElementById(id).innerHTML=Array.from({length:24},(_,i)=>'<span style="--h:'+fn(i)+'%"></span>').join('')};
+fill('hist-temp',i=>25+60*Math.sin(Math.PI*i/23)**1.5);fill('hist-chuva',i=>[5,10,8,20,35,90,40,15,10,5,8,12][i%12]);</script>
+</body></html>
