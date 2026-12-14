@@ -1,10 +1,73 @@
-<!--
-  Projeto: Estação Meteorológica Web
-  Arquivo: login.html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1f33">
+  <title>Entrar | Meteo</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous">
+  <link rel="stylesheet" href="css/login.css">
+  <script
+    src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+    crossorigin="anonymous"></script>
+  <script type="module" src="js/dist/auth.js"></script>
+</head>
+<body>
+  <main class="login-page">
+    <section class="login-card" aria-labelledby="login-title">
+      <header class="login-brand">
+        <span class="login-brand__icon" aria-hidden="true">☁</span>
+        <p class="login-brand__name">METEO</p>
+        <p class="login-brand__caption">Estação meteorológica</p>
+      </header>
 
-  Descrição:
-  Página responsável pela autenticação do usuário.
-  Contém o formulário de login e acesso ao sistema.
+      <div class="login-heading">
+        <h1 id="login-title">Acesse sua conta</h1>
+        <p>Entre para acompanhar os dados da estação.</p>
+      </div>
 
-  Responsável: Integrante 3
--->
+      <form id="login-form" class="login-form">
+        <div class="mb-3">
+          <label for="usuario" class="form-label">Usuário</label>
+          <input
+            id="usuario"
+            name="usuario"
+            class="form-control"
+            type="text"
+            autocomplete="username"
+            placeholder="Digite seu usuário"
+            required>
+        </div>
+
+        <div class="mb-3">
+          <label for="senha" class="form-label">Senha</label>
+          <input
+            id="senha"
+            name="senha"
+            class="form-control"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Digite sua senha"
+            required>
+        </div>
+
+        <p id="login-message" class="login-message" role="status" aria-live="polite"></p>
+
+        <button class="btn btn-primary login-submit" type="submit">
+          Entrar
+        </button>
+      </form>
+
+      <footer class="login-footer">
+        <span class="login-status" aria-hidden="true"></span>
+        Acesso ao painel de monitoramento
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
