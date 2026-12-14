@@ -73,19 +73,20 @@ function loadWidgetConfigs(): WidgetConfig[] {
 // SALVAR PREFERÊNCIAS DO DASHBOARD
 function saveWidgetConfigs(widgets: WidgetConfig[]): boolean {
     try {
-        const orderedWidgets = [...widgets].sort(
-            (a, b) => a.order - b.order
-        );
+        const orderedWidgets = [...widgets]
+            .sort((a, b) => a.order - b.order)
+            .map((widget, index) => ({
+                ...widget,
+                order: index + 1
+            }));
         const data = JSON.stringify(orderedWidgets);
         localStorage.setItem(STORAGE_KEY, data);
         return true;
     } catch (error) {
         console.error("Erro ao salvar as preferências:", error);
-
         return false;
     }
 }
-
 const WIDGET_NAMES: Record<string, string> = {
 
     temperatura: "Temperatura ambiente",
@@ -495,7 +496,6 @@ function renderWidgetConfigs(): void {
         $container.append($item);
     });
 }
-
 function moveWidget(
     widgetId: string,
     direction: -1 | 1
@@ -517,19 +517,23 @@ function moveWidget(
         return;
     }
 
-    const currentWidget = orderedWidgets[currentIndex];
-    const targetWidget = orderedWidgets[targetIndex];
-    if (!currentWidget || !targetWidget) {
+    const temp = orderedWidgets[currentIndex];
+    const target = orderedWidgets[targetIndex];
+    if (!temp || !target) {
         return;
     }
-    const currentOrder = currentWidget.order;
 
-    currentWidget.order = targetWidget.order;
-    targetWidget.order = currentOrder;
+    orderedWidgets[currentIndex] = target;
+    orderedWidgets[targetIndex] = temp;
 
-    widgetConfigs = orderedWidgets;
+    widgetConfigs = orderedWidgets.map((widget, index) => ({
+        ...widget,
+        order: index + 1
+    }));
+
     renderWidgetConfigs();
 }
+
 
 function initializeSettingsPage(): void {
     const $saveButton = $("#btn-salvar-layout");

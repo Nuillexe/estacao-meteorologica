@@ -43,7 +43,12 @@ function loadWidgetConfigs() {
 // SALVAR PREFERÊNCIAS DO DASHBOARD
 function saveWidgetConfigs(widgets) {
     try {
-        const orderedWidgets = [...widgets].sort((a, b) => a.order - b.order);
+        const orderedWidgets = [...widgets]
+            .sort((a, b) => a.order - b.order)
+            .map((widget, index) => ({
+            ...widget,
+            order: index + 1
+        }));
         const data = JSON.stringify(orderedWidgets);
         localStorage.setItem(STORAGE_KEY, data);
         return true;
@@ -389,15 +394,17 @@ function moveWidget(widgetId, direction) {
         targetIndex >= orderedWidgets.length) {
         return;
     }
-    const currentWidget = orderedWidgets[currentIndex];
-    const targetWidget = orderedWidgets[targetIndex];
-    if (!currentWidget || !targetWidget) {
+    const temp = orderedWidgets[currentIndex];
+    const target = orderedWidgets[targetIndex];
+    if (!temp || !target) {
         return;
     }
-    const currentOrder = currentWidget.order;
-    currentWidget.order = targetWidget.order;
-    targetWidget.order = currentOrder;
-    widgetConfigs = orderedWidgets;
+    orderedWidgets[currentIndex] = target;
+    orderedWidgets[targetIndex] = temp;
+    widgetConfigs = orderedWidgets.map((widget, index) => ({
+        ...widget,
+        order: index + 1
+    }));
     renderWidgetConfigs();
 }
 function initializeSettingsPage() {
