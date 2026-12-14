@@ -1,71 +1,106 @@
 <!DOCTYPE html>
-<!--
-  Projeto: Estação Meteorológica Web
-  Arquivo: index.html
-
-  Descrição:
-  Página principal do sistema.
-  Apresenta o dashboard, gráficos, indicadores,
-  informações dos sensores e demais componentes.
-
-  Responsável: Integrante 3
--->
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1f33">
-  <title>Painel | Meteo</title>
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
-    crossorigin="anonymous">
-  <script
-    src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"
-    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
-    crossorigin="anonymous"></script>
-  
-    
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"rel="stylesheet">
-        
-    <!-- Estilos globais -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1523">
+
+    <title>Dashboard | Meteo</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashbord.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"
+        crossorigin="anonymous">
+    </script>
+
     <script type="module" src="js/dist/auth.js"></script>
+    <script type="module" src="js/dist/main.js"></script>
 </head>
+
 <body>
 
-  <!-- MENU LATERAL -->
-  <aside class="sidebar">
+    <div class="app-layout" data-protected-page hidden>
 
-      <div class="sidebar-brand">
-          <h2>Meteo</h2>
-      </div>
+        <!-- Barra superior fixa estilo Figma -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <a href="index.html" class="topbar-logo">Meteo</a>
 
-      <nav class="sidebar-navigation">
-          <a href="index.html" class="sidebar-link active">
-              Dashboard
-          </a>
-          <a href="configuracao.html" class="sidebar-link ">
-              Configuração
-          </a>
-      </nav>
+                <div class="station-pill" title="Estação meteorológica selecionada">
+                    <span class="station-pill-label">Estação Ativa:</span>
+                    <strong class="station-pill-name">IFBA — Campus Vitória da Conquista (Módulo Alpha 01)</strong>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+            </div>
 
-      <div class="sidebar-footer">
-          <button type="button" data-logout>
-              Encerrar sessão
-          </button>
-      </div>
-  </aside>
-  <div class="container py-4" data-protected-page hidden>
-    <header class="d-flex align-items-center justify-content-between border-bottom pb-3">
-      <h1 class="h3 mb-0">Estação meteorológica</h1>
-      <button class="btn btn-outline-secondary" type="button" data-logout>
-        Sair
-      </button>
-    </header>
-    <p class="mt-3" role="status" aria-live="polite" data-auth-message></p>
-    <main id="dashboard" aria-label="Painel de monitoramento"></main>
-  </div>   
+            <div class="topbar-right">
+                <span class="user-avatar">BC</span>
+                <span class="user-name">Monitoramento</span>
+            </div>
+        </header>
+
+        <!-- Corpo principal (Sidebar + Painel) -->
+        <div class="app-body">
+            <aside class="sidebar">
+                <span class="sidebar-section-title">MONITORAMENTO</span>
+
+                <nav class="sidebar-navigation" aria-label="Navegação principal">
+                    <a href="index.html" class="sidebar-link active">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                        </svg>
+                        <span>Início / Dashboard</span>
+                    </a>
+                </nav>
+
+                <span class="sidebar-section-title">ADMINISTRAÇÃO &amp; DADOS</span>
+
+                <nav class="sidebar-navigation" aria-label="Configurações do sistema">
+                    <a href="configuracao.html" class="sidebar-link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                        <span>Configuração Geral</span>
+                    </a>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <button type="button" data-logout>
+                        Encerrar sessão
+                    </button>
+                </div>
+            </aside>
+
+            <div class="main-content">
+                <p
+                    class="auth-message"
+                    role="status"
+                    aria-live="polite"
+                    data-auth-message>
+                </p>
+
+                <main
+                    id="dashboard"
+                    aria-label="Painel de monitoramento">
+                </main>
+            </div>
+        </div>
+
+    </div>
+
+</body>
 </html>
