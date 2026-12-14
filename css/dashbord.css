@@ -3,13 +3,6 @@
 /*
   Projeto: Estação Meteorológica Web (Meteo)
   Arquivo: dashbord.css
-
-  Descrição:
-  Implementa a identidade visual fiel ao protótipo Figma para a tela de
-  Dashboard (topbar com seletor de estação, sidebar escura com seções,
-  tipografia Inter/Playfair e cards com divisor interno e destaques).
-
-  Responsável: Componente 5
 */
 
 :root {
@@ -32,14 +25,8 @@ body,
     -moz-osx-font-smoothing: grayscale;
 }
 
-/* ========================================
-   ESTRUTURA TOPBAR + SIDEBAR (ESTILO FIGMA)
-======================================== */
-
 .app-layout {
-    display: flex;
     flex-direction: column;
-    min-height: 100vh;
     background-color: var(--bg-canvas);
 }
 
@@ -149,12 +136,8 @@ body,
 
 .sidebar {
     width: 245px;
-    min-height: auto;
-    flex-shrink: 0;
     background-color: var(--bg-navy-dark);
     padding: 22px 14px;
-    display: flex;
-    flex-direction: column;
 }
 
 .sidebar-section-title {
@@ -173,8 +156,6 @@ body,
 }
 
 .sidebar-navigation {
-    display: flex;
-    flex-direction: column;
     gap: 4px;
 }
 
@@ -187,7 +168,6 @@ body,
     font-size: 13.5px;
     font-weight: 500;
     color: #cbd5e1;
-    text-decoration: none;
     transition: background-color 0.18s ease, color 0.18s ease;
 }
 
@@ -216,16 +196,9 @@ body,
     color: #38bdf8;
 }
 
-.sidebar-footer {
-    margin-top: auto;
-    padding-top: 20px;
-}
-
 .sidebar-footer button {
-    width: 100%;
     padding: 10px 14px;
     border: 1px solid rgba(148, 163, 184, 0.2);
-    border-radius: 8px;
     background-color: rgba(255, 255, 255, 0.04);
     color: #cbd5e1;
     font-size: 13px;
@@ -239,13 +212,7 @@ body,
     color: #ffffff;
 }
 
-/* ========================================
-   ÁREA PRINCIPAL DO DASHBOARD
-======================================== */
-
 .main-content {
-    flex: 1;
-    min-width: 0;
     background-color: var(--bg-canvas);
     padding: 24px 28px 36px;
 }
@@ -264,7 +231,6 @@ body,
     display: none;
 }
 
-/* Barra superior discreta com filtros estilo pílula do Figma */
 .dashboard-welcome {
     display: flex;
     align-items: center;
@@ -278,11 +244,6 @@ body,
     box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
 }
 
-.dashboard-welcome h2,
-.dashboard-welcome p {
-    display: none;
-}
-
 .dashboard-eyebrow {
     display: inline-flex;
     align-items: center;
@@ -292,8 +253,6 @@ body,
     border: 1px solid #e2e8f0;
     font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.2px;
-    text-transform: none;
     color: #1e293b;
 }
 
@@ -323,10 +282,6 @@ body,
     box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
 }
 
-/* ========================================
-   GRADE PRINCIPAL E CARDS (DETALHES FIGMA)
-======================================== */
-
 .dashboard-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -344,7 +299,6 @@ body,
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
 }
 
-/* Cabeçalho com divisor horizontal sutil igual ao zoom do Figma */
 .dashboard-grid .dashboard-card-header {
     position: relative;
     padding-left: 18px;
@@ -354,7 +308,6 @@ body,
     min-height: 44px;
 }
 
-/* Ícone de grip (⋮⋮) à esquerda do título do card */
 .dashboard-grid .dashboard-card-header::before {
     content: "⋮⋮";
     position: absolute;
@@ -373,10 +326,11 @@ body,
     line-height: 1.35;
     color: #334155;
     text-transform: uppercase;
+    margin: 0;
 }
 
 .dashboard-grid .dashboard-card-header p {
-    margin-top: 2px;
+    margin: 2px 0 0;
     font-size: 11px;
     font-weight: 400;
     color: #94a3b8;
@@ -388,14 +342,6 @@ body,
     flex-direction: column;
     justify-content: center;
 }
-
-.dashboard-grid .sensor-waiting {
-    display: none;
-}
-
-/* ========================================
-   4 CARDS SUPERIORES (ALTURA E TIPOGRAFIA)
-======================================== */
 
 .dashboard-grid > [data-widget-id="temperatura"],
 .dashboard-grid > [data-widget-id="umidade"],
@@ -432,17 +378,16 @@ body,
     color: #64748b;
 }
 
-/* Pressão & Radiação UV */
 .dashboard-grid > [data-widget-id="pressao"] .dashboard-card-content {
     justify-content: space-between;
     gap: 12px;
 }
 
 .dashboard-grid > [data-widget-id="pressao"] .metric-placeholder {
+    display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    margin-bottom: 0;
     padding: 16px;
     border-radius: 10px;
     border: 1px solid #eef2f6;
@@ -482,16 +427,11 @@ body,
     color: #b45309;
 }
 
-/* Velocidade & Direção do Vento */
 .dashboard-grid > [data-widget-id="vento"] .gauge-pair {
     display: grid;
     grid-template-columns: 1fr;
     align-items: center;
     margin: auto 0;
-}
-
-.dashboard-grid > [data-widget-id="vento"] .gauge-pair > div:first-child {
-    display: none;
 }
 
 .dashboard-grid > [data-widget-id="vento"] .gauge-pair > div:last-child {
@@ -500,10 +440,6 @@ body,
     align-items: center;
     gap: 14px;
     text-align: left;
-}
-
-.dashboard-grid > [data-widget-id="vento"] .gauge-pair > div:last-child h3 {
-    display: none;
 }
 
 .dashboard-grid > [data-widget-id="vento"] #bussola {
@@ -523,10 +459,6 @@ body,
     font-variant-numeric: tabular-nums;
     text-align: center;
 }
-
-/* ========================================
-   GRÁFICOS CENTRAIS E MAPA
-======================================== */
 
 .dashboard-grid > [data-widget-id="histograma"],
 .dashboard-grid > [data-widget-id="sobreposto"] {
@@ -554,14 +486,11 @@ body,
 }
 
 .dashboard-grid #mapa-ifba {
+    width: 100%;
     height: 320px;
     border-radius: 10px;
     border: 1px solid var(--border-subtle);
 }
-
-/* ========================================
-   RESPONSIVIDADE
-======================================== */
 
 @media (max-width: 1200px) {
     .dashboard-grid {

@@ -4,22 +4,22 @@
  * Centraliza TODAS as requisições jQuery AJAX (dataType 'text') ao servidor Java,
  * anexa o token da sessão e trata os códigos de erro do protocolo (-1 a -7).
  *
- * Requer: npm i -D @types/jquery  (e jQuery carregado antes deste script no HTML)
+ * Requer: npm i -D @types/jquery (e jQuery carregado antes deste script no HTML)
  */
 
 // ===================== CONFIGURAÇÃO =====================
 
 export const BASE_URL = "http://localhost:8080";
 
-/** Chave do token no sessionStorage (definida pelo auth.ts, Membro 2). */
-export const TOKEN_KEY = "TOKEN";
+/** Chave do token no sessionStorage (padronizada no projeto). */
+export const TOKEN_KEY = "meteo_token";
 
 /** Tempo máximo de espera por resposta do servidor (ms). */
 const TIMEOUT_MS = 5000;
 
 /**
  * Mensagens dos códigos de erro do protocolo.
- * CONFIRA o significado real de cada código no EstacaoMeteorologicaServer.java.
+ * Confirme o significado exato de cada código no EstacaoMeteorologicaServer.java.
  */
 export const ERROS_PROTOCOLO: Readonly<Record<number, string>> = {
   [-1]: "Requisição inválida.",
@@ -105,9 +105,19 @@ function requisitar(rota: string, params: Params = {}, comToken = true): Promise
 
 // ===================== ENDPOINTS =====================
 
-/** /aut — autentica e devolve o token em texto. Quem guarda o token é o auth.ts. */
+/** /aut — autentica e devolve o token em texto. */
 export function apiAut(usuario: string, senha: string): Promise<string> {
   return requisitar("/aut", { usuario, senha }, false);
+}
+
+/**
+ * Realiza login via /aut, salva o token retornado em sessionStorage ("meteo_token")
+ * e devolve o token.
+ */
+export async function apiLogin(usuario: string, senha: string): Promise<string> {
+  const token = await apiAut(usuario, senha);
+  sessionStorage.setItem(TOKEN_KEY, token);
+  return token;
 }
 
 /** /get — devolve a resposta bruta de um sensor (ex.: "v2048"). */
@@ -134,18 +144,49 @@ export function chavesConfig(sensorId: SensorConfigId): { enable: string; freq: 
   };
 }
 
-/** Habilita/desabilita um sensor e define sua frequência de amostragem. */
+/** Habilita/desabilita um sensor e define sua frequência de amostragem (3 argumentos). */
 export async function apiSetConfig(
   sensorId: SensorConfigId,
   habilitado: boolean,
   frequencia: number
-): Promise<void> {
-  const chaves = chavesConfig(sensorId);
-  await apiSet(chaves.enable, habilitado ? 1 : 0);
-  await apiSet(chaves.freq, frequencia);
+): Promise<boolean>;
+
+/** Envia um par chave/valor direto para /set (2 argumentos — usado por settings.ts). */
+export async function apiSetConfig(
+  chave: string,
+  valor: string | number | boolean
+): Promise<boolean>;
+
+export async function apiSetConfig(
+  sensorIdOuChave: SensorConfigId | string,
+  habilitadoOuValor: boolean | string | number,
+  frequencia?: number
+): Promise<boolean> {
+  try {
+    if (typeof frequencia === "number") {
+      const chaves = chavesConfig(sensorIdOuChave as SensorConfigId);
+      await apiSet(chaves.enable, habilitadoOuValor ? 1 : 0);
+      await apiSet(chaves.freq, frequencia);
+    } else {
+      await apiSet(sensorIdOuChave, habilitadoOuValor);
+    }
+    return true;
+  } catch (e) {
+    console.error("Falha ao enviar configuração via /set:", e);
+    return false;
+  }
 }
 
 /** /exit — encerra a sessão no servidor. */
 export function apiExit(): Promise<string> {
   return requisitar("/exit");
+}
+
+/** Encerra a sessão no servidor e limpa o token local. */
+export async function apiLogout(): Promise<void> {
+  try {
+    await apiExit();
+  } finally {
+    sessionStorage.removeItem(TOKEN_KEY);
+  }
 }

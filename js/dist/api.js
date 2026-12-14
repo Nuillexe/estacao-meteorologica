@@ -1,102 +1,148 @@
-/*
-    Arquivo responsável pela comunicação com o servidor
-    da estação meteorológica.
-
-    Centraliza as requisições HTTP utilizando jQuery (AJAX),
-    organiza o envio de informações e trata as respostas
-    recebidas do servidor Java.
-
-    Também auxilia no tratamento de erros de comunicação
-    e na organização dos dados retornados.
-*/
-const BASE_URL = 'http://localhost:8080';
-// Mapeamento dos códigos de erro retornados em texto plano pelo servidor Java
-export const PROTOCOL_ERRORS = {
-    '-1': 'Erro na autenticação: usuário ou senha inválidos.',
-    '-2': 'Erro de sintaxe no comando enviado.',
-    '-3': 'Dispositivo não autenticado ou sessão expirada.',
-    '-4': 'ID de sensor inexistente.',
-    '-5': 'O sensor informado está desabilitado.',
-    '-6': 'Parâmetro de configuração inexistente.',
-    '-7': 'Valor inválido para o parâmetro informado.'
-};
 /**
- * Realiza uma requisição GET para o servidor da estação meteorológica.
- * Espera respostas em texto plano (ex: "1", "TOKEN=...", "v1234", "-3").
+ * api.ts — Membro 3 (Comunicação HTTP)
+ *
+ * Centraliza TODAS as requisições jQuery AJAX (dataType 'text') ao servidor Java,
+ * anexa o token da sessão e trata os códigos de erro do protocolo (-1 a -7).
+ *
+ * Requer: npm i -D @types/jquery (e jQuery carregado antes deste script no HTML)
  */
-export function sendCommand(endpoint, params = {}) {
-    return new Promise((resolve, reject) => {
-        // Injeta o token automaticamente se existir na sessão e não for rota de login
-        const token = sessionStorage.getItem('meteo_token');
-        if (token && endpoint !== 'aut' && !params.token) {
-            params.token = token;
+// ===================== CONFIGURAÇÃO =====================
+export const BASE_URL = "http://localhost:8080";
+/** Chave do token no sessionStorage (padronizada no projeto). */
+export const TOKEN_KEY = "meteo_token";
+/** Tempo máximo de espera por resposta do servidor (ms). */
+const TIMEOUT_MS = 5000;
+/**
+ * Mensagens dos códigos de erro do protocolo.
+ * Confirme o significado exato de cada código no EstacaoMeteorologicaServer.java.
+ */
+export const ERROS_PROTOCOLO = {
+    [-1]: "Requisição inválida.",
+    [-2]: "Usuário ou senha incorretos.",
+    [-3]: "Token inválido ou ausente.",
+    [-4]: "Sessão expirada.",
+    [-5]: "Sensor inexistente.",
+    [-6]: "Parâmetro inválido.",
+    [-7]: "Erro interno do servidor.",
+};
+/** Erro devolvido pelo protocolo (resposta -1 a -7) ou gerado localmente. */
+export class ApiError extends Error {
+    codigo;
+    constructor(codigo, mensagem) {
+        super(mensagem ?? ERROS_PROTOCOLO[codigo] ?? `Erro do servidor (${codigo}).`);
+        this.name = "ApiError";
+        this.codigo = codigo;
+    }
+}
+// ===================== NÚCLEO =====================
+export function getToken() {
+    return sessionStorage.getItem(TOKEN_KEY);
+}
+/** Lança ApiError se a resposta for apenas um código entre -1 e -7. */
+function verificarErro(texto) {
+    if (/^-[1-7]$/.test(texto)) {
+        throw new ApiError(parseInt(texto, 10));
+    }
+}
+/**
+ * Requisição base (GET, resposta em texto plano).
+ * Anexa o token automaticamente, exceto quando comToken = false (caso do /aut).
+ */
+function requisitar(rota, params = {}, comToken = true) {
+    const dados = { ...params };
+    if (comToken) {
+        const token = getToken();
+        if (!token) {
+            return Promise.reject(new ApiError(-3));
         }
+        dados["token"] = token;
+    }
+    return new Promise((resolve, reject) => {
         $.ajax({
-            url: `${BASE_URL}/${endpoint}`,
-            method: 'GET',
-            data: params,
-            dataType: 'text', // Força o jQuery a tratar a resposta como texto plano
-            success: (response) => {
-                const cleanResponse = response.trim();
-                // Verifica se o servidor retornou algum código de erro negativo
-                if (PROTOCOL_ERRORS[cleanResponse]) {
-                    // Se não autenticado (-3), limpa a sessão local
-                    if (cleanResponse === '-3') {
-                        sessionStorage.removeItem('meteo_token');
-                    }
-                    reject(new Error(PROTOCOL_ERRORS[cleanResponse]));
-                    return;
-                }
-                resolve(cleanResponse);
-            },
-            error: (_xhr, status, error) => {
-                reject(new Error(`Falha de comunicação com o servidor (${status}): ${error || 'Servidor offline'}`));
+            url: BASE_URL + rota,
+            method: "GET",
+            data: dados,
+            dataType: "text",
+            timeout: TIMEOUT_MS,
+        })
+            .done((resposta) => {
+            const texto = String(resposta).trim();
+            try {
+                verificarErro(texto);
+                resolve(texto);
             }
+            catch (e) {
+                reject(e);
+            }
+        })
+            .fail((_xhr, status) => {
+            reject(new Error(`Falha de comunicação com o servidor (${status}).`));
         });
     });
 }
+// ===================== ENDPOINTS =====================
+/** /aut — autentica e devolve o token em texto. */
+export function apiAut(usuario, senha) {
+    return requisitar("/aut", { usuario, senha }, false);
+}
 /**
- * Autentica o usuário na estação (/aut)
+ * Realiza login via /aut, salva o token retornado em sessionStorage ("meteo_token")
+ * e devolve o token.
  */
 export async function apiLogin(usuario, senha) {
-    const response = await sendCommand('aut', { usuario, senha });
-    // Formato esperado: "1\nTOKEN=XXXXXXXX"
-    const lines = response.split('\n');
-    const tokenLine = lines.find(line => line.startsWith('TOKEN='));
-    if (tokenLine) {
-        const token = tokenLine.replace('TOKEN=', '').trim();
-        sessionStorage.setItem('meteo_token', token);
-        return token;
+    const token = await apiAut(usuario, senha);
+    sessionStorage.setItem(TOKEN_KEY, token);
+    return token;
+}
+/** /get — devolve a resposta bruta de um sensor (ex.: "v2048"). */
+export function apiGet(sensorId) {
+    return requisitar("/get", { sensor: sensorId });
+}
+/** /set — envia um par chave/valor de configuração. */
+export function apiSet(chave, valor) {
+    return requisitar("/set", { [chave]: valor });
+}
+/**
+ * Nomes das chaves do /set para um sensor.
+ * NÃO ALTERAR a capitalização (validada no servidor):
+ *   analógicos: aXEnable / aXfreq   (Enable com E maiúsculo)
+ *   digitais  : dXenable / dXfreq   (enable com e minúsculo)
+ */
+export function chavesConfig(sensorId) {
+    const ehAnalogico = sensorId.startsWith("a");
+    return {
+        enable: ehAnalogico ? `${sensorId}Enable` : `${sensorId}enable`,
+        freq: `${sensorId}freq`,
+    };
+}
+export async function apiSetConfig(sensorIdOuChave, habilitadoOuValor, frequencia) {
+    try {
+        if (typeof frequencia === "number") {
+            const chaves = chavesConfig(sensorIdOuChave);
+            await apiSet(chaves.enable, habilitadoOuValor ? 1 : 0);
+            await apiSet(chaves.freq, frequencia);
+        }
+        else {
+            await apiSet(sensorIdOuChave, habilitadoOuValor);
+        }
+        return true;
     }
-    throw new Error('Token não encontrado na resposta do servidor.');
-}
-/**
- * Lê o valor atual de um sensor (/get)
- */
-export async function apiGetSensor(sensorId) {
-    const response = await sendCommand('get', { sensor: sensorId });
-    // Formato esperado: "v1234"
-    if (response.startsWith('v')) {
-        return parseFloat(response.substring(1));
+    catch (e) {
+        console.error("Falha ao enviar configuração via /set:", e);
+        return false;
     }
-    throw new Error(`Formato de leitura inesperado: ${response}`);
 }
-/**
- * Altera um parâmetro de configuração na estação (/set)
- */
-export async function apiSetConfig(parametro, valor) {
-    const response = await sendCommand('set', { parametro, valor });
-    return response === '1';
+/** /exit — encerra a sessão no servidor. */
+export function apiExit() {
+    return requisitar("/exit");
 }
-/**
- * Encerra a sessão atual (/exit)
- */
+/** Encerra a sessão no servidor e limpa o token local. */
 export async function apiLogout() {
     try {
-        await sendCommand('exit');
+        await apiExit();
     }
     finally {
-        sessionStorage.removeItem('meteo_token');
+        sessionStorage.removeItem(TOKEN_KEY);
     }
 }
 //# sourceMappingURL=api.js.map

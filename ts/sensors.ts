@@ -51,9 +51,10 @@ export interface Leitura {
 export type Leituras = Partial<Record<Sensor, Leitura>>;
 
 // ===================== TABELA DE MAPEAMENTO =====================
-// As faixas min/max são estimativas: valide com o simulador Java e ajuste aqui.
+// As faixas min/max são estimativas: valide com o servidor Java e ajuste aqui.
 
 const ANALOGICO = 4095;
+const DIGITAL = 1;
 
 export const SENSORES: Readonly<Record<Sensor, SensorDef>> = {
   [Sensor.A1]: { id: Sensor.A1, nome: "Temperatura Ambiente",   unidade: "°C",   min: -10, max: 50,   brutoMax: ANALOGICO, serie: "temperatura" },
@@ -64,10 +65,9 @@ export const SENSORES: Readonly<Record<Sensor, SensorDef>> = {
   [Sensor.A6]: { id: Sensor.A6, nome: "Pluviômetro",            unidade: "mm",   min: 0,   max: 100,  brutoMax: ANALOGICO, serie: "chuva" },
   [Sensor.A7]: { id: Sensor.A7, nome: "Velocidade do Vento",    unidade: "km/h", min: 0,   max: 150,  brutoMax: ANALOGICO, serie: "vento_velocidade" },
   [Sensor.A8]: { id: Sensor.A8, nome: "Direção do Vento",       unidade: "°",    min: 0,   max: 360,  brutoMax: ANALOGICO, serie: "vento_direcao" },
-  // ATENÇÃO d1/d2: o README os trata como pressão (hPa) e UV (contínuos), mas o documento
-  // de orientações diz que digitais retornam 0 ou 1. Se for 0/1, troque brutoMax para 1.
-  [Sensor.D1]: { id: Sensor.D1, nome: "Pressão Barométrica",    unidade: "hPa",  min: 900, max: 1100, brutoMax: ANALOGICO },
-  [Sensor.D2]: { id: Sensor.D2, nome: "Índice UV",              unidade: "UV",   min: 0,   max: 11,   brutoMax: ANALOGICO },
+  // Se d1 e d2 retornarem apenas 0 ou 1 no servidor, mude brutoMax para DIGITAL e ajuste min/max conforme a regra.
+  [Sensor.D1]: { id: Sensor.D1, nome: "Pressão Barométrica",    unidade: "hPa",  min: 900, max: 1100, brutoMax: DIGITAL },
+  [Sensor.D2]: { id: Sensor.D2, nome: "Índice UV",              unidade: "UV",   min: 0,   max: 11,   brutoMax: DIGITAL },
 };
 
 export const TODOS_SENSORES: readonly Sensor[] = Object.values(Sensor);
@@ -76,18 +76,26 @@ export const TODOS_SENSORES: readonly Sensor[] = Object.values(Sensor);
 
 /** Converte valor bruto -> unidade final (interpolação linear), com 1 casa decimal. */
 export function converterBruto(def: SensorDef, bruto: number): number {
-  const limitado = Math.min(Math.max(bruto, 0), def.brutoMax);
-  const valor = def.min + (limitado / def.brutoMax) * (def.max - def.min);
+  if (!Number.isFinite(bruto)) {
+    throw new Error(`Valor bruto inválido para o sensor ${def.id}: ${bruto}`);
+  }
+  const denom = def.brutoMax > 0 ? def.brutoMax : 1;
+  const limitado = Math.min(Math.max(bruto, 0), denom);
+  const valor = def.min + (limitado / denom) * (def.max - def.min);
   return Math.round(valor * 10) / 10;
 }
 
 /** Interpreta a resposta "vXXXX" do servidor e devolve o número bruto. */
 export function parseResposta(texto: string): number {
   const m = /^v(-?\d+(?:\.\d+)?)$/.exec(texto.trim());
-  if (!m) {
+  if (!m || m[1] === undefined) {
     throw new Error(`Resposta inesperada do servidor: "${texto}"`);
   }
-  return parseFloat(m[1]);
+  const parsed = parseFloat(m[1]);
+  if (!Number.isFinite(parsed)) {
+    throw new Error(`Número bruto inválido na resposta: "${texto}"`);
+  }
+  return parsed;
 }
 
 // ===================== LEITURA =====================
@@ -97,28 +105,26 @@ export async function lerSensor(id: Sensor): Promise<Leitura> {
   const def = SENSORES[id];
   const bruto = parseResposta(await apiGet(id));
   const valor = converterBruto(def, bruto);
-
   if (def.serie) {
     registrarLeitura(def.serie, valor);
   }
-
   return { id, nome: def.nome, valor, unidade: def.unidade, bruto };
 }
 
 /** Lê todos os sensores em paralelo; os que falharem são ignorados (aviso no console). */
 export async function lerTodos(): Promise<Leituras> {
   const resultados = await Promise.allSettled(TODOS_SENSORES.map((id) => lerSensor(id)));
-  const leituras: Record<string, Leitura> = {};
-
+  const leituras: Leituras = {};
   resultados.forEach((r, i) => {
+    const sensorId = TODOS_SENSORES[i];
+    if (!sensorId) return;
     if (r.status === "fulfilled") {
-      leituras[TODOS_SENSORES[i]] = r.value;
+      leituras[sensorId] = r.value;
     } else {
-      console.warn(`Falha ao ler ${TODOS_SENSORES[i]}:`, r.reason);
+      console.warn(`Falha ao ler ${sensorId}:`, r.reason);
     }
   });
-
-  return leituras as Leituras;
+  return leituras;
 }
 
 /** Leitura periódica. Retorna uma função que interrompe o polling. */
@@ -126,8 +132,18 @@ export function iniciarLeitura(
   aoAtualizar: (leituras: Leituras) => void,
   intervaloMs = 5000
 ): () => void {
-  const ciclo = async () => aoAtualizar(await lerTodos());
+  let ativo = true;
+  const ciclo = async (): Promise<void> => {
+    if (!ativo) return;
+    const dados = await lerTodos();
+    if (ativo) aoAtualizar(dados);
+  };
   void ciclo();
-  const timer = window.setInterval(ciclo, intervaloMs);
-  return () => window.clearInterval(timer);
+  const timer = window.setInterval(() => {
+    void ciclo();
+  }, intervaloMs);
+  return () => {
+    ativo = false;
+    window.clearInterval(timer);
+  };
 }

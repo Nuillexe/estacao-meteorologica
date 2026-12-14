@@ -5,17 +5,13 @@
   Descrição:
   Define os estilos globais da aplicação,
   incluindo cores, fontes e padrões visuais.
-
-  Responsável: Integrante 3
 */
-:root {
 
-    /* Cores principais */
+:root {
     --color-primary: #103a6c;
     --color-primary-dark: #0b192f;
     --color-primary-light: #e8f1fa;
 
-    /* Cores de destaque */
     --color-accent: #28a9df;
     --color-success: #079b78;
     --color-danger: #dc4c55;
@@ -37,11 +33,16 @@
     --border-radius-lg: 12px;
 
     --shadow-card: 0 2px 8px rgba(11, 25, 47, 0.05);
-
 }
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 html,
@@ -71,7 +72,6 @@ p {
     color: var(--color-text-secondary);
     line-height: 1.5;
 }
-
 
 button,
 input,
@@ -112,7 +112,6 @@ img {
 
 .sidebar {
     width: 240px;
-    min-height: 100vh;
     flex-shrink: 0;
     background-color: var(--color-primary-dark);
     color: var(--color-text-light);
@@ -160,6 +159,7 @@ img {
 
 .sidebar-footer {
     margin-top: auto;
+    padding-top: 20px;
 }
 
 .sidebar-footer button {
@@ -169,7 +169,7 @@ img {
     border-radius: var(--border-radius-md);
     background-color: var(--color-primary);
     color: var(--color-text-light);
-    cursor: pointer;
+    transition: background-color 0.2s;
 }
 
 .sidebar-footer button:hover {
@@ -189,7 +189,6 @@ img {
 
     .sidebar {
         width: 100%;
-        min-height: auto;
         padding: 16px;
     }
 
