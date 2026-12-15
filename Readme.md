@@ -12,6 +12,7 @@ Este repositório contém o código-fonte e a documentação da aplicação Web 
 - [Pré-requisitos e Tecnologias](#-pré-requisitos-e-tecnologias)
 - [Arquitetura das 3 Telas do Sistema](#-arquitetura-das-3-telas-do-sistema)
 - [Mapeamento dos Sensores](#-mapeamento-dos-sensores-protocolo-java--typescript)
+- [Equipe de Desenvolvimento](#-equipe-de-desenvolvimento)
 - [Divisão de Papéis e Arquivos da Equipe](#-divisão-de-papéis-e-arquivos-da-equipe-6-membros)
   - [Membro 1 — Coordenador](#-membro-1-coordenador-github-integração-e-servidor-java)
   - [Membro 2 — Login e Autenticação](#-membro-2-tela-de-login-e-autenticação)
@@ -77,6 +78,15 @@ Como o servidor Java retorna valores simulados para as portas analógicas (`a1`�
 | **`d2`** | Índice UV | `UV` | Bloco de Texto |
 
 ---
+
+## 👥 Equipe de Desenvolvimento
+
+- **Membro 1 — Emanuel:** Coordenação, integração, GitHub e servidor Java.
+- **Membro 2 — Diego:** Desenvolvimento da tela de login e autenticação.
+- **Membro 3 — Luis Felipe:** Comunicação HTTP, API e mapeamento dos sensores.
+- **Membro 4 — André:** Desenvolvimento dos gráficos e séries históricas.
+- **Membro 5 — Alessa Reis:** Desenvolvimento do dashboard e renderização dinâmica.
+- **Membro 6 — Ana Clara Marinho Viana:** Configuração de layout, Google Maps e estilos globais.
 
 ## 👥 Divisão de Papéis e Arquivos da Equipe (6 Membros)
 
