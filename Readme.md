@@ -7,6 +7,24 @@ Este repositório contém o código-fonte e a documentação da aplicação Web 
 
 ---
 
+## 📑 Índice
+
+- [Pré-requisitos e Tecnologias](#-pré-requisitos-e-tecnologias)
+- [Arquitetura das 3 Telas do Sistema](#-arquitetura-das-3-telas-do-sistema)
+- [Mapeamento dos Sensores](#-mapeamento-dos-sensores-protocolo-java--typescript)
+- [Divisão de Papéis e Arquivos da Equipe](#-divisão-de-papéis-e-arquivos-da-equipe-6-membros)
+  - [Membro 1 — Coordenador](#-membro-1-coordenador-github-integração-e-servidor-java)
+  - [Membro 2 — Login e Autenticação](#-membro-2-tela-de-login-e-autenticação)
+  - [Membro 3 — API e Sensores](#-membro-3-comunicação-http-api-e-tipagem-dos-sensores)
+  - [Membro 4 — Gráficos](#-membro-4-gráficos-e-séries-históricas)
+  - [Membro 5 — Dashboard](#-membro-5-tela-de-dashboard-menu-lateral-base-e-renderização-dinâmica)
+  - [Membro 6 — Configuração e Google Maps](#️-membro-6-tela-de-configuração-de-layout-google-maps-e-estilos-globais)
+- [Estrutura de Diretórios](#-estrutura-de-diretórios)
+- [Como Executar o Projeto](#-como-executar-o-projeto)
+  - [1. Subir o Servidor Java](#1-subir-o-servidor-java)
+  - [2. Compilar o TypeScript](#2-compilar-o-typescript)
+  - [3. Iniciar a Interface Web](#3-iniciar-a-interface-web)
+
 ## 📌 Pré-requisitos e Tecnologias
 
 Para executar e desenvolver o projeto localmente, certifique-se de ter instalado:
