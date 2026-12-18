@@ -69,7 +69,7 @@ Interface responsável pela autenticação dos usuários e pelo gerenciamento do
 ### Dashboard
 Painel principal de monitoramento, com indicadores meteorológicos, gráficos e informações da estação.
 
-![Dashboard](docs/screenshots/dashboard.jpeg)
+![Dashboard](docs/screenshots/dashbord.jpeg)
 
 ### Configurações
 Interface destinada à personalização do dashboard e ao gerenciamento dos parâmetros dos sensores.
