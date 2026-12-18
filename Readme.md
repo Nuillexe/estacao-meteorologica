@@ -1,136 +1,265 @@
-# 🌦️ Sistema de Monitoramento Meteorológico (Meteo)
+<p align="center">
+  <img src="assets/images/logo-meteo.png" alt="Logo Meteo" width="220">
+</p>
 
-Este repositório contém o código-fonte e a documentação da aplicação Web desenvolvida para o controle, visualização e monitoramento em tempo real de uma **Estação Meteorológica Autônoma**, disciplina de **Programação para a Web I** (Unidades I, II e III) do curso de Bacharelado em Sistemas de Informação do **IFBA — Campus Vitória da Conquista**.
+<h1 align="center">Sistema de Monitoramento Meteorológico</h1>
 
-* **Professor:** Bruno Silvério Costa
-* **Localização Monitorada:** IFBA — Campus Vitória da Conquista (`-14.8530° S, -40.8408° O`)
+<p align="center">
+  Estação Meteorológica — IFBA
+</p>
+
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
+![jQuery](https://img.shields.io/badge/jQuery-0769AD?style=for-the-badge&logo=jquery&logoColor=white)
+![Google Maps](https://img.shields.io/badge/Google%20Maps-4285F4?style=for-the-badge&logo=googlemaps&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+
+Aplicação Web desenvolvida para o controle, a visualização e o monitoramento de uma estação meteorológica autônoma, utilizando dados simulados por um servidor HTTP implementado em Java.
+
+O projeto foi desenvolvido como atividade acadêmica da disciplina **Programação para a Web I**, abrangendo as Unidades I, II e III do curso de Bacharelado em Sistemas de Informação do **Instituto Federal da Bahia (IFBA) — Campus Vitória da Conquista**.
+
+- **Professor:** Bruno Silvério Costa
 
 ---
 
 ## 📑 Índice
 
-- [Pré-requisitos e Tecnologias](#-pré-requisitos-e-tecnologias)
-- [Arquitetura das 3 Telas do Sistema](#-arquitetura-das-3-telas-do-sistema)
-- [Mapeamento dos Sensores](#-mapeamento-dos-sensores-protocolo-java--typescript)
-- [Equipe de Desenvolvimento](#-equipe-de-desenvolvimento)
-- [Divisão de Papéis e Arquivos da Equipe](#-divisão-de-papéis-e-arquivos-da-equipe-6-membros)
-  - [Membro 1 — Coordenador](#-membro-1-coordenador-github-integração-e-servidor-java)
-  - [Membro 2 — Login e Autenticação](#-membro-2-tela-de-login-e-autenticação)
-  - [Membro 3 — API e Sensores](#-membro-3-comunicação-http-api-e-tipagem-dos-sensores)
-  - [Membro 4 — Gráficos](#-membro-4-gráficos-e-séries-históricas)
-  - [Membro 5 — Dashboard](#-membro-5-tela-de-dashboard-menu-lateral-base-e-renderização-dinâmica)
-  - [Membro 6 — Configuração e Google Maps](#️-membro-6-tela-de-configuração-de-layout-google-maps-e-estilos-globais)
+- [Visão Geral](#-visão-geral)
+- [Funcionalidades](#-funcionalidades)
+- [Demonstração](#-demonstração)
+- [Tecnologias e Pré-requisitos](#-tecnologias-e-pré-requisitos)
+- [Arquitetura do Sistema](#-arquitetura-do-sistema)
+- [Mapeamento dos Sensores](#-mapeamento-dos-sensores)
+- [Equipe e Contribuições](#-equipe-e-contribuições)
 - [Estrutura de Diretórios](#-estrutura-de-diretórios)
-- [Como Executar o Projeto](#-como-executar-o-projeto)
-  - [1. Subir o Servidor Java](#1-subir-o-servidor-java)
-  - [2. Compilar o TypeScript](#2-compilar-o-typescript)
-  - [3. Iniciar a Interface Web](#3-iniciar-a-interface-web)
-
-## 📌 Pré-requisitos e Tecnologias
-
-Para executar e desenvolver o projeto localmente, certifique-se de ter instalado:
-
-* **JDK Java 17+** (para compilar e rodar o servidor simulador da estação).
-* **Node.js & TypeScript (`tsc`)** (para compilar os módulos `.ts` para `js/dist/`).
-* **Navegador Web + Servidor Local** (ex: extensão *Live Server* do VS Code para evitar bloqueios de CORS nas requisições AJAX).
-
-> ⚠️ **Observações Técnicas Importantes (Diretrizes da Disciplina):**
-> * **Comunicação Textual:** O servidor Java (`EstacaoMeteorologicaServer.java`) responde estritamente em **texto plano** (sem XML).
-> * **Stack Permitida:** Apenas **HTML5, CSS3, Bootstrap, jQuery e TypeScript/JavaScript** são utilizados no frontend.
-> * **Geolocalização:** O bloco de mapa utiliza a **API do Google Maps** centralizada nas coordenadas oficiais do **IFBA — Campus Vitória da Conquista**.
-> * **Menu Lateral Simplificado:** A barra lateral de navegação (sidebar) presente nas telas internas deve conter **exclusivamente dois botões de navegação**: um para **Dashboard** (`index.html`) e outro para **Configuração** (`configuracao.html`), além da opção de encerrar sessão (*Logout*).
+- [Instalação e Execução](#-instalação-e-execução)
 
 ---
 
-## 🎯 Arquitetura das 3 Telas do Sistema
+## 🎯 Visão Geral
 
-A aplicação é dividida em três interfaces principais, integradas via sessão (`sessionStorage`) e preferências de layout (`localStorage`):
+O Meteo é uma aplicação Web destinada ao monitoramento de variáveis meteorológicas por meio de uma interface interativa, integrada a um servidor Java responsável pela simulação e disponibilização dos dados da estação.
 
-1. **Tela de Login (`login.html`):**
-   * Autenticação de usuário junto ao servidor Java (`/aut?usuario=...&senha=...`).
-   * Armazenamento do `TOKEN` de sessão e redirecionamento seguro para o Dashboard.
-2. **Tela de Dashboard (`index.html`):**
-   * Possui o **menu lateral simplificado** (botões *Dashboard* e *Configuração*).
-   * Exibição de todos os dados meteorológicos através de **Gauges**, **Blocos de Texto**, **Histograma Simples**, **Histograma Sobreposto (Chuva $\times$ Temperatura)** e **Mapa (Google Maps - IFBA)**.
-   * Renderização dinâmica respeitando a ordem e a visibilidade definidas na tela de configuração.
-3. **Tela de Configuração (`configuracao.html`):**
-   * Mantém o mesmo **menu lateral simplificado** para retorno rápido ao *Dashboard*.
-   * **Personalização do Layout:** Permite ao usuário escolher quais blocos (widgets) aparecerão no Dashboard e reordenar sua posição (subir/descer ou definir ordem numérica), salvando a estrutura no `localStorage`.
-   * **Administração da Estação:** Envio de comandos `/set` ao servidor para ativar/desativar sensores e ajustar frequências de amostragem.
+A aplicação permite visualizar indicadores meteorológicos, acompanhar séries históricas, personalizar a disposição dos componentes do dashboard e configurar parâmetros de funcionamento dos sensores simulados.
+
+O sistema é organizado em três interfaces principais: autenticação, dashboard e configuração.
+
+## ✨ Funcionalidades
+
+- **Autenticação:** login de usuários e gerenciamento de sessões por meio de tokens.
+- **Monitoramento meteorológico:** visualização dos indicadores de temperatura, umidade, radiação solar, precipitação, vento e outras grandezas.
+- **Dashboard interativo:** apresentação dos dados por meio de gauges, blocos informativos e gráficos.
+- **Séries históricas:** armazenamento local e visualização da evolução dos dados meteorológicos.
+- **Personalização do dashboard:** ativação, ocultação e reordenação dos componentes da interface.
+- **Gerenciamento dos sensores:** ativação, desativação e configuração das frequências de amostragem.
+- **Geolocalização:** exibição da localização monitorada por meio do Google Maps.
+
+## 📸 Demonstração
+
+### Tela de Login
+Interface responsável pela autenticação dos usuários e pelo gerenciamento do acesso ao sistema.
+
+![Tela de Login](docs/screenshots/login.jpeg)
+
+### Dashboard
+Painel principal de monitoramento, com indicadores meteorológicos, gráficos e informações da estação.
+
+![Dashboard](docs/screenshots/dashboard.jpeg)
+
+### Configurações
+Interface destinada à personalização do dashboard e ao gerenciamento dos parâmetros dos sensores.
+
+![Tela de Configurações](docs/screenshots/configuracao.jpeg)
 
 ---
 
-## 🔌 Mapeamento dos Sensores (Protocolo Java $\rightarrow$ TypeScript)
+## 🧰 Tecnologias e Pré-requisitos
 
-Como o servidor Java retorna valores simulados para as portas analógicas (`a1`–`a10`) e digitais (`d1`–`d2`), o módulo `ts/sensors.ts` estabelece a seguinte relação fixa para alimentar os componentes visuais exigidos na avaliação:
+### Tecnologias utilizadas
 
-| ID no Servidor | Grandeza Meteorológica | Unidade | Componente no Dashboard |
-| :--- | :--- | :---: | :--- |
-| **`a1`** | Temperatura Ambiente | `°C` | Gauge + Histograma Simples + Histograma Sobreposto |
-| **`a2`** | Umidade Relativa do Ar | `%` | Gauge (Ar Atmosférico) |
-| **`a3`** | Radiação Solar (Solarização) | `W/m²` | Bloco de Texto |
-| **`a4`** | Temperatura de Relva | `°C` | Bloco de Texto |
-| **`a5`** | Umidade do Solo | `%` | Gauge (Umidade do Solo) |
-| **`a6`** | Pluviômetro (Chuva Acumulada) | `mm` | Histograma Sobreposto (Chuva $\times$ Temperatura) |
-| **`a7`** | Velocidade do Vento | `km/h` | Bloco Numérico / Indicador de Vento |
-| **`a8`** | Direção do Vento | `°` | Gráfico de Rosa dos Ventos / Bússola |
-| **`d1`** | Pressão Barométrica | `hPa` | Bloco de Texto |
-| **`d2`** | Índice UV | `UV` | Bloco de Texto |
+| Categoria | Tecnologias |
+|---|---|
+| Backend / Simulador | Java (JDK 17+) |
+| Estrutura e interface | HTML5, CSS3 e Bootstrap 5 |
+| Linguagens | TypeScript e JavaScript |
+| Requisições HTTP | jQuery 3.7.1 |
+| Persistência local | LocalStorage e SessionStorage |
+| Geolocalização | Google Maps Embed |
+| Versionamento | Git e GitHub |
+
+### Pré-requisitos
+
+Para executar o projeto localmente, é necessário possuir:
+
+- **Java JDK 17 ou superior:** compilação e execução do servidor Java.
+- **Node.js e npm:** gerenciamento das dependências do projeto.
+- **TypeScript (tsc):** compilação dos arquivos TypeScript.
+- **Navegador Web:** execução da interface da aplicação.
+- **Servidor HTTP local:** disponibilização dos arquivos da aplicação, como a extensão Live Server do VS Code.
+
+### Observações técnicas
+
+- **Comunicação:** o servidor Java disponibiliza respostas em texto plano, sem utilização de XML ou JSON.
+- **Requisições:** a comunicação HTTP é realizada por meio de requisições AJAX com jQuery.
+- **Persistência:** o `sessionStorage` é utilizado para armazenar o token da sessão, enquanto o `localStorage` mantém as preferências dos widgets e as séries históricas.
+- **Geolocalização:** o mapa utiliza o Google Maps Embed, centralizado nas coordenadas do IFBA — Campus Vitória da Conquista.
+- **Navegação:** as telas internas possuem uma barra lateral simplificada, com acesso ao Dashboard, à Configuração e à opção de encerramento da sessão.
 
 ---
 
-## 👥 Equipe de Desenvolvimento
+## 🏗️ Arquitetura do Sistema
 
-- **Membro 1 — Emanuel:** Coordenação, integração, GitHub e servidor Java.
-- **Membro 2 — Diego:** Desenvolvimento da tela de login e autenticação.
-- **Membro 3 — Luis Felipe:** Comunicação HTTP, API e mapeamento dos sensores.
-- **Membro 4 — André:** Desenvolvimento dos gráficos e séries históricas.
-- **Membro 5 — Alessa Reis:** Desenvolvimento do dashboard e renderização dinâmica.
-- **Membro 6 — Ana Clara Marinho Viana:** Configuração de layout, Google Maps e estilos globais.
+A aplicação é composta por três interfaces principais, integradas ao servidor Java por meio de requisições HTTP.
 
-## 👥 Divisão de Papéis e Arquivos da Equipe (6 Membros)
+### 1. Login (`login.html`)
 
-Cada integrante possui domínio exclusivo sobre seus respectivos arquivos para evitar conflitos no GitHub:
+Responsável pela autenticação do usuário.
 
-### 👑 Membro 1 (Coordenador): GitHub, Integração e Servidor Java
-* **Arquivos:** `server/EstacaoMeteorologicaServer.java`, `package.json`, `tsconfig.json`, `README.md`.
-* **Atividades:**
-  * Administrar o repositório no GitHub (gerenciamento de branches, revisão de *Pull Requests* e organização das entregas).
-  * Configurar e executar o servidor Java, garantindo o funcionamento das rotas HTTP (`/aut`, `/get`, `/set`, `/exit`) e a disponibilidade das portas `a1..a8` e `d1..d2`.
+- Envia as credenciais ao endpoint `/aut`.
+- Recebe e armazena o token de sessão no `sessionStorage`.
+- Redireciona o usuário ao dashboard após a autenticação.
 
-### 🔐 Membro 2: Tela de Login e Autenticação
-* **Arquivos:** `login.html`, `css/login.css`, `ts/auth.ts` (`js/dist/auth.js`).
-* **Atividades:**
-  * Construir a interface de login responsiva com Bootstrap.
-  * Implementar o envio do comando `/aut`, salvar o `TOKEN` retornado no `sessionStorage`, bloquear acesso direto ao `index.html` e `configuracao.html` sem login ativo e conectar a ação de logout (`/exit`) ao botão da barra lateral/topo.
+### 2. Dashboard (`index.html`)
 
-### 📡 Membro 3: Comunicação HTTP (API) e Tipagem dos Sensores
-* **Arquivos:** `ts/api.ts`, `ts/sensors.ts` (`js/dist/api.js`, `js/dist/sensors.js`).
-* **Atividades:**
-  * Centralizar as requisições jQuery AJAX (`dataType: 'text'`) em `api.ts`, anexando o token e tratando os códigos de erro do protocolo (`-1` a `-7`).
-  * Implementar a tabela de mapeamento dos sensores (`a1..a8`, `d1..d2`) em `sensors.ts`, convertendo as respostas `vXXXX` em objetos tipados com nome, valor e unidade de medida.
-* [**Orientaçoes especificas: **](docs/AjustesFinais.md)
+Interface principal de monitoramento meteorológico.
 
-### 📊 Membro 4: Gráficos e Séries Históricas
-* **Arquivos:** `ts/charts.ts` (`js/dist/charts.js`).
-* **Atividades:**
-  * Implementar os **Gauges / Gráficos de Barra** para dados instantâneos (Temperatura, Umidade, Vento).
-  * Implementar o **Histograma Simples** para séries temporais individuais.
-  * Implementar o **Histograma Sobreposto** comparando **Chuva (`mm`) e Temperatura (`°C`)** no mesmo gráfico.
+- Apresenta os indicadores da estação por meio de gauges e blocos informativos.
+- Disponibiliza gráficos para visualização das séries históricas.
+- Exibe o mapa com a localização monitorada.
+- Organiza os componentes conforme as preferências de visibilidade e ordenação armazenadas no `localStorage`.
+- Disponibiliza navegação para a tela de configuração e encerramento da sessão.
 
-### 🧩 Membro 5: Tela de Dashboard, Menu Lateral Base e Renderização Dinâmica
-* **Arquivos:** `index.html`, `ts/widgets.ts`, `ts/main.ts`, `css/dashboard.css`, `css/components.css`.
-* **Atividades:**
-  * Estruturar o HTML e CSS do Dashboard, criando o **componente visual do menu lateral (sidebar)** contendo **apenas os botões para Dashboard e Configuração** (além da área de usuário/logout).
-  * Implementar em `widgets.ts` a leitura das configurações salvas no `localStorage` para exibir, ocultar e ordenar os blocos do dashboard conforme definido pelo usuário.
-* [**Orientaçoes especificas: **](docs/AjustesFinais.md)
+### 3. Configuração (`configuracao.html`)
 
-### ⚙️ Membro 6: Tela de Configuração de Layout, Google Maps e Estilos Globais
-* **Arquivos:** `configuracao.html`, `css/configuracao.css`, `ts/settings.ts`, `css/style.css`, `assets/`.
-* **Atividades:**
-  * Desenvolver a **Tela de Configuração (`configuracao.html`)**, replicando a mesma **barra lateral simplificada (Dashboard / Configuração)** criada pelo Membro 5 para manter a navegação consistente entre as duas telas.
-  * Construir a interface onde o usuário ativa/desativa e reordena os blocos do dashboard (salvando no `localStorage`) e ajusta parâmetros do servidor (`/set`).
-  * Integrar a **API do Google Maps** no bloco de localização apontando para o **IFBA — Campus Vitória da Conquista** e manter a identidade visual global em `css/style.css`.
+Interface destinada à personalização do dashboard e ao gerenciamento dos sensores.
+
+- Permite ativar e ocultar componentes do dashboard.
+- Possibilita reordenar os widgets por meio dos controles de posição.
+- Armazena as preferências de layout na chave `meteo_dashboard_widgets` do `localStorage`.
+- Envia comandos ao servidor Java por meio do endpoint `/set`, permitindo configurar os sensores e suas frequências de amostragem.
+
+### Comunicação entre os componentes
+
+O frontend utiliza módulos TypeScript para organizar a comunicação com o servidor, o tratamento dos dados dos sensores, a autenticação e a renderização das interfaces.
+
+O servidor Java disponibiliza os seguintes endpoints:
+
+| Endpoint | Finalidade |
+|---|---|
+| `/aut` | Autenticação de usuários |
+| `/get` | Consulta dos dados dos sensores |
+| `/set` | Configuração dos sensores |
+| `/exit` | Encerramento da sessão |
+
+---
+
+## 🔌 Mapeamento dos Sensores
+
+O servidor Java disponibiliza valores simulados para oito portas analógicas (`a1`–`a8`) e duas portas digitais (`d1`–`d2`).
+
+O módulo `ts/sensors.ts` realiza o mapeamento dessas portas para as respectivas grandezas meteorológicas, permitindo que os dados sejam utilizados pelos componentes visuais do dashboard.
+
+| Porta | Grandeza meteorológica | Unidade | Componente |
+|---|---|---|---|
+| `a1` | Temperatura ambiente | °C | Gauge e gráficos |
+| `a2` | Umidade relativa do ar | % | Gauge |
+| `a3` | Radiação solar | W/m² | Bloco informativo |
+| `a4` | Temperatura da relva | °C | Bloco informativo |
+| `a5` | Umidade do solo | % | Gauge |
+| `a6` | Chuva acumulada | mm | Gráfico sobreposto |
+| `a7` | Velocidade do vento | km/h | Indicador numérico |
+| `a8` | Direção do vento | ° | Rosa dos ventos / bússola |
+| `d1` | Pressão barométrica | hPa | Bloco informativo |
+| `d2` | Índice UV | UV | Bloco informativo |
+
+---
+
+## 👥 Equipe e Contribuições
+
+O projeto foi desenvolvido colaborativamente por uma equipe de seis integrantes, com responsabilidades distribuídas entre os módulos da aplicação.
+
+| Integrante | Responsabilidade |
+|---|---|
+| **Emanuel Fonseca Nogueira** — [@Nuillexe](https://github.com/Nuillexe) | Coordenação, integração, GitHub e servidor Java |
+| **Diego Queiroz** — [@DiegoQueiroz01](https://github.com/DiegoQueiroz01) | Interface de login e autenticação |
+| **Luis Felipe** — [@lflpslv-tech](https://github.com/lflpslv-tech) | Comunicação HTTP, API e mapeamento dos sensores |
+| **André** — [@andreedat](https://github.com/andreedat) | Gráficos e séries históricas |
+| **Alessa Reis** — [@Alessanaderr](https://github.com/Alessanaderr) | Dashboard e renderização dinâmica |
+| **Ana Clara Marinho Viana** — [@anaclaramarinhoviana77-alt](https://github.com/anaclaramarinhoviana77-alt) | Configuração de layout, Google Maps e estilos globais |
+
+### Divisão de responsabilidades e arquivos
+
+Para organizar o desenvolvimento colaborativo e reduzir conflitos durante a integração dos módulos, os arquivos foram distribuídos entre os integrantes.
+
+#### 👑 Membro 1 — Coordenação, integração e servidor Java
+
+**Arquivos:** `server/EstacaoMeteorologicaServer.java`, `package.json`, `tsconfig.json` e `README.md`.
+
+**Atividades:**
+- Administrar o repositório GitHub, incluindo gerenciamento de branches e revisão de Pull Requests.
+- Coordenar a integração dos módulos desenvolvidos pela equipe.
+- Configurar e executar o servidor Java.
+- Garantir a disponibilidade dos endpoints HTTP (`/aut`, `/get`, `/set` e `/exit`) e das portas dos sensores.
+
+#### 🔐 Membro 2 — Login e autenticação
+
+**Arquivos:** `login.html`, `css/login.css`, `ts/auth.ts` e `js/dist/auth.js`.
+
+**Atividades:**
+- Desenvolver a interface responsiva de login utilizando Bootstrap.
+- Implementar a comunicação com o endpoint `/aut`.
+- Armazenar o token de autenticação no `sessionStorage`.
+- Implementar o controle de acesso às interfaces internas.
+- Integrar o encerramento da sessão ao endpoint `/exit`.
+
+#### 📡 Membro 3 — Comunicação HTTP e tipagem dos sensores
+
+**Arquivos:** `ts/api.ts`, `ts/sensors.ts`, `js/dist/api.js` e `js/dist/sensors.js`.
+
+**Atividades:**
+- Centralizar as requisições AJAX em `api.ts`, utilizando respostas em texto plano.
+- Anexar o token às requisições e tratar os códigos de erro do protocolo (`-1` a `-7`).
+- Implementar o mapeamento das portas analógicas e digitais.
+- Converter as respostas do servidor em objetos tipados com identificação, nome, valor e unidade de medida.
+
+**Documentação complementar:** [Orientações específicas](docs/AjustesFinais.md).
+
+#### 📊 Membro 4 — Gráficos e séries históricas
+
+**Arquivos:** `ts/charts.ts` e `js/dist/charts.js`.
+
+**Atividades:**
+- Desenvolver os gauges e gráficos de barra para os indicadores meteorológicos.
+- Implementar o histograma simples para séries temporais individuais.
+- Implementar o histograma sobreposto para comparação entre chuva e temperatura.
+
+#### 🧩 Membro 5 — Dashboard e renderização dinâmica
+
+**Arquivos:** `index.html`, `ts/main.ts`, `css/dashbord.css` e `css/components.css`.
+
+**Atividades:**
+- Estruturar a interface principal do dashboard.
+- Desenvolver o menu lateral de navegação.
+- Implementar a renderização dinâmica dos componentes.
+- Integrar as preferências armazenadas no `localStorage`, respeitando a visibilidade e a ordem dos widgets.
+
+**Documentação complementar:** [Orientações específicas](docs/AjustesFinais.md).
+
+#### ⚙️ Membro 6 — Configurações, Google Maps e estilos globais
+
+**Arquivos:** `configuracao.html`, `css/configuracao.css`, `ts/settings.ts`, `ts/map.ts`, `css/style.css` e `assets/`.
+
+**Atividades:**
+- Desenvolver a interface de configuração do dashboard.
+- Implementar a ativação, ocultação e reordenação dos widgets.
+- Integrar os comandos `/set` para configuração dos sensores.
+- Implementar a integração com o Google Maps.
+- Desenvolver os estilos globais e organizar os recursos visuais da aplicação.
 
 ---
 
@@ -138,25 +267,32 @@ Cada integrante possui domínio exclusivo sobre seus respectivos arquivos para e
 
 ```text
 estacao-meteorologica/
-├── index.html               # Tela Principal: Dashboard de monitoramento
-├── login.html               # Tela de Autenticação do usuário
-├── configuracao.html        # Tela de Configuração de layout do Dashboard e sensores
+├── index.html
+├── login.html
+├── configuracao.html
 ├── css/
-│   ├── style.css            # Estilos globais (paleta de cores, fontes, sidebar base)
-│   ├── login.css            # Estilos exclusivos da tela de login
-│   ├── dashboard.css        # Grid e estrutura do painel principal
-│   ├── configuracao.css     # Estilos da tela de personalização de widgets
-│   └── components.css       # Estilos dos cards, gauges e botões
+│   ├── style.css
+│   ├── login.css
+│   ├── dashbord.css
+│   ├── configuracao.css
+│   └── components.css
 ├── ts/
-│   ├── main.ts              # Inicialização geral do sistema
-│   ├── api.ts               # Comunicação HTTP via jQuery AJAX (texto plano)
-│   ├── auth.ts              # Controle de login, token e sessão
-│   ├── sensors.ts           # Mapeamento e tipagem das portas a1..a8 e d1..d2
-│   ├── charts.ts            # Gauges, histograma simples e histograma sobreposto
-│   ├── widgets.ts           # Leitura do layout salvo e renderização dos blocos no Dashboard
-│   └── settings.ts          # Lógica da tela de configuração (reordenação + comandos /set)
-├── js/dist/                 # Arquivos JavaScript compilados pelo TypeScript
-├── assets/                  # Imagens e ícones do sistema
+│   ├── main.ts
+│   ├── api.ts
+│   ├── auth.ts
+│   ├── sensors.ts
+│   ├── charts.ts
+│   ├── map.ts
+│   └── settings.ts
+├── js/
+│   └── dist/
+├── assets/
+├── docs/
+│   ├── AjustesFinais.md
+│   └── screenshots/
+│       ├── login.jpeg
+│       ├── dashboard.jpeg
+│       └── configuracao.jpeg
 ├── server/
 │   └── EstacaoMeteorologicaServer.java
 ├── package.json
@@ -166,20 +302,42 @@ estacao-meteorologica/
 
 ---
 
-## 🚀 Como Executar o Projeto
+## 🚀 Instalação e Execução
 
-### 1. Subir o Servidor Java
+### Pré-requisitos
+
+Certifique-se de possuir o Java JDK 17+, Node.js, npm e TypeScript instalados.
+
+### 1. Iniciar o servidor Java
+
+Na raiz do projeto, execute:
+
 ```bash
 javac server/EstacaoMeteorologicaServer.java
 java -cp server EstacaoMeteorologicaServer
 ```
-*O serviço responderá em `http://localhost:8080`.*
 
-### 2. Compilar o TypeScript
+O servidor ficará disponível em `http://localhost:8080`.
+
+### 2. Instalar dependências e compilar o TypeScript
+
+Em outro terminal, execute:
+
 ```bash
 npm install
 npx tsc --watch
 ```
 
-### 3. Iniciar a Interface Web
-Abra o arquivo `login.html` utilizando um servidor local (como o **Live Server** no VS Code).
+O compilador TypeScript permanecerá monitorando as alterações nos arquivos `.ts` e atualizará os arquivos JavaScript em `js/dist/`, conforme a configuração do projeto.
+
+### 3. Iniciar a interface Web
+
+Abra a pasta do projeto no VS Code e inicie um servidor local utilizando a extensão Live Server.
+
+Acesse a página `login.html` pelo endereço disponibilizado pelo servidor local.
+
+**Importante:** mantenha o servidor Java e o compilador TypeScript em execução enquanto utiliza a aplicação.
+
+---
+
+**Desenvolvido por estudantes do Bacharelado em Sistemas de Informação — IFBA, Campus Vitória da Conquista.**
